@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXOTIC KICKBOXING | High-Energy Aerobics Classes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        exotic: {
+                            pink: '#FF006E',
+                            coral: '#FB5607',
+                            yellow: '#FFBE0B',
+                            orange: '#FF9F1C',
+                            dark: '#1a1a1a',
+                            light: '#FFF0F5'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Bebas Neue', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #FF006E 0%, #FF9F1C 50%, #FFBE0B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #FF006E 0%, #FB5607 50%, #FFBE0B 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .move-card:hover .move-overlay {
+            opacity: 1;
+        }
+        .stripe-button {
+            background: #635BFF;
+            transition: all 0.3s ease;
+        }
+        .stripe-button:hover {
+            background: #0A2540;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 91, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="font-body bg-gray-50 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-200 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <span class="font-display text-3xl tracking-wider text-exotic-pink">EXOTIC<span class="text-exotic-orange">KICKBOXING</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#classes" class="text-gray-800 hover:text-exotic-pink font-semibold transition">Classes</a>
+                    <a href="#moves" class="text-gray-800 hover:text-exotic-pink font-semibold transition">Moves</a>
+                    <a href="#pricing" class="text-gray-800 hover:text-exotic-pink font-semibold transition">Membership</a>
+                    <a href="#packages" class="text-gray-800 hover:text-exotic-pink font-semibold transition">Packages</a>
+                </div>
+                <button onclick="openPaymentModal('trial')" class="bg-exotic-pink text-white px-6 py-2 rounded-full font-bold hover:bg-exotic-coral transition transform hover:scale-105 shadow-lg">
+                    FREE TRIAL
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <div class="absolute inset-0 gradient-bg opacity-10"></div>
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20"></div>
+        
+        <!-- Animated Background Elements -->
+        <div class="absolute top-20 left-10 w-64 h-64 bg-exotic-yellow rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float"></div>
+        <div class="absolute bottom-20 right-10 w-64 h-64 bg-exotic-pink rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-exotic-orange rounded-full mix-blend-multiply filter blur-xl opacity-50 animate-float" style="animation-delay: 4s;"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 text-center">
+            <h1 class="font-display text-6xl md:text-8xl lg:text-9xl mb-6 leading-none tracking-tight">
+                <span class="block text-exotic-dark">UNLEASH YOUR</span>
+                <span class="block gradient-text">INNER WARRIOR</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-700 mb-8 max-w-2xl mx-auto font-light">
+                High-energy aerobics meets explosive kickboxing. Transform your body, boost your confidence, and join the movement.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button onclick="scrollToSection('pricing')" class="gradient-bg text-white px-8 py-4 rounded-full text-lg font-bold hover:shadow-2xl transform hover:scale-105 transition duration-300">
+                    START YOUR JOURNEY
+                </button>
+                <button onclick="scrollToSection('moves')" class="border-2 border-exotic-pink text-exotic-pink px-8 py-4 rounded-full text-lg font-bold hover:bg-exotic-pink hover:text-white transition duration-300">
+                    VIEW MOVES
+                </button>
+            </div>
+            
+            <div class="mt-12 grid grid-cols-3 gap-8 max-w-3xl mx-auto text-center">
+                <div class="p-4">
+                    <div class="text-3xl font-display text-exotic-coral">500+</div>
+                    <div class="text-sm text-gray-600">Warriors Trained</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-3xl font-display text-exotic-pink">50+</div>
+                    <div class="text-sm text-gray-600">Classes Weekly</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-3xl font-display text-exotic-orange">1000+</div>
+                    <div class="text-sm text-gray-600">Calories Burned</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Moves Gallery Section -->
+    <section id="moves" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-5xl md:text-6xl text-exotic-dark mb-4">SIGNATURE MOVES</h2>
+                <p class="text-gray-600 text-lg">Master these explosive techniques in every class</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Move 1: Jab-Cross -->
+                <div class="move-card relative group overflow-hidden rounded-2xl shadow-xl cursor-pointer h-80">
+                    <img src="https://kimi-web-img.moonshot.cn/img/media.istockphoto.com/e8cd3a713cdebff40fef6797ebb4ac16a6b6e4f7.jpg" alt="Jab Cross Combo" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="move-overlay absolute inset-0 bg-gradient-to-t from-exotic-pink/90 to-transparent opacity-0 transition duration-300 flex flex-col justify-end p-6">
+                        <h3 class="font-display text-3xl text-white mb-2">JAB-CROSS COMBO</h3>
+                        <p class="text-white/90">The foundation of all kickboxing. Speed and precision combined.</p>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-exotic-yellow text-exotic-dark px-3 py-1 rounded-full text-sm font-bold">BEGINNER</div>
+                </div>
+
+                <!-- Move 2: Roundhouse Kick -->
+                <div class="move-card relative group overflow-hidden rounded-2xl shadow-xl cursor-pointer h-80">
+                    <img src="https://kimi-web-img.moonshot.cn/img/media.istockphoto.com/012c72193cc588fed890375b6120efe2a3449504.jpg" alt="Roundhouse Kick" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="move-overlay absolute inset-0 bg-gradient-to-t from-exotic-orange/90 to-transparent opacity-0 transition duration-300 flex flex-col justify-end p-6">
+                        <h3 class="font-display text-3xl text-white mb-2">ROUNDHOUSE KICK</h3>
+                        <p class="text-white/90">Powerful hip rotation for maximum impact. Core engagement essential.</p>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-exotic-coral text-white px-3 py-1 rounded-full text-sm font-bold">INTERMEDIATE</div>
+                </div>
+
+                <!-- Move 3: High Knee Strikes -->
+                <div class="move-card relative group overflow-hidden rounded-2xl shadow-xl cursor-pointer h-80">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.ideafit.com/5f2a62bfea91528a471b309a06a95333ae7b3e8d.jpg" alt="High Knee Strikes" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="move-overlay absolute inset-0 bg-gradient-to-t from-exotic-coral/90 to-transparent opacity-0 transition duration-300 flex flex-col justify-end p-6">
+                        <h3 class="font-display text-3xl text-white mb-2">HIGH KNEE STRIKES</h3>
+                        <p class="text-white/90">Cardio-intensive move that targets core and improves balance.</p>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-exotic-pink text-white px-3 py-1 rounded-full text-sm font-bold">ALL LEVELS</div>
+                </div>
+
+                <!-- Move 4: Front Kick -->
+                <div class="move-card relative group overflow-hidden rounded-2xl shadow-xl cursor-pointer h-80">
+                    <img src="https://kimi-web-img.moonshot.cn/img/media.lifetime.life/73960999bf899b259bb6249c192baee08c1a2118" alt="Front Kick" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="move-overlay absolute inset-0 bg-gradient-to-t from-exotic-yellow/90 to-transparent opacity-0 transition duration-300 flex flex-col justify-end p-6">
+                        <h3 class="font-display text-3xl text-white mb-2">FRONT KICK</h3>
+                        <p class="text-white/90">Direct and powerful. Perfect for building leg strength.</p>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-exotic-yellow text-exotic-dark px-3 py-1 rounded-full text-sm font-bold">BEGINNER</div>
+                </div>
+
+                <!-- Move 5: Side Kick -->
+                <div class="move-card relative group overflow-hidden rounded-2xl shadow-xl cursor-pointer h-80">
+                    <img src="https://kimi-web-img.moonshot.cn/img/blog.afaa.com/0897795ebab86547706dea0f3db772b49f98aec2.jpg" alt="Side Kick" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="move-overlay absolute inset-0 bg-gradient-to-t from-exotic-pink/90 to-transparent opacity-0 transition duration-300 flex flex-col justify-end p-6">
+                        <h3 class="font-display text-3xl text-white mb-2">SIDE KICK</h3>
+                        <p class="text-white/90">Full body coordination. Develops power and flexibility.</p>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-exotic-coral text-white px-3 py-1 rounded-full text-sm font-bold">ADVANCED</div>
+                </div>
+
+                <!-- Move 6: Combo Sequence -->
+                <div class="move-card relative group overflow-hidden rounded-2xl shadow-xl cursor-pointer h-80">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.ifafitness.com/97a649cff58b5256c1c688a9b0a02119ef8209e1.jpg" alt="Combo Sequence" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="move-overlay absolute inset-0 bg-gradient-to-t from-exotic-orange/90 to-transparent opacity-0 transition duration-300 flex flex-col justify-end p-6">
+                        <h3 class="font-display text-3xl text-white mb-2">POWER COMBOS</h3>
+                        <p class="text-white/90">Choreographed sequences that flow punches and kicks seamlessly.</p>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-exotic-pink text-white px-3 py-1 rounded-full text-sm font-bold">ADVANCED</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Pricing Section -->
+    <section id="pricing" class="py-20 bg-gray-50 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-exotic-pink/5 to-exotic-yellow/5"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-5xl md:text-6xl text-exotic-dark mb-4">CHOOSE YOUR FIGHT</h2>
+                <p class="text-gray-600 text-lg">Flexible memberships for every warrior</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Drop-In -->
+                <div class="bg-white rounded-3xl shadow-xl overflow-hidden transform hover:scale-105 transition duration-300 border-2 border-transparent hover:border-exotic-yellow">
+                    <div class="p-8">
+                        <h3 class="font-display text-3xl text-gray-800 mb-2">DROP-IN</h3>
+                        <p class="text-gray-500 mb-6">Perfect for beginners</p>
+                        <div class="flex items-baseline mb-8">
+                            <span class="text-5xl font-bold text-exotic-dark">$25</span>
+                            <span class="text-gray-500 ml-2">/class</span>
+                        </div>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center text-gray-600">
+                                <i class="fas fa-check text-exotic-yellow mr-3"></i>
+                                Single class access
+                            </li>
+                            <li class="flex items-center text-gray-600">
+                                <i class="fas fa-check text-exotic-yellow mr-3"></i>
+                                All equipment included
+                            </li>
+                            <li class="flex items-center text-gray-600">
+                                <i class="fas fa-check text-exotic-yellow mr-3"></i>
+                                Locker room access
+                            </li>
+                        </ul>
+                        <button onclick="openPaymentModal('dropin')" class="w-full py-4 rounded-full border-2 border-exotic-yellow text-exotic-dark font-bold hover:bg-exotic-yellow transition duration-300">
+                            GET STARTED
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Monthly (Popular) -->
+                <div class="bg-white rounded-3xl shadow-2xl overflow-hidden transform scale-105 border-2 border-exotic-pink relative">
+                    <div class="absolute top-0 right-0 bg-exotic-pink text-white px-4 py-1 rounded-bl-xl font-bold text-sm">MOST POPULAR</div>
+                    <div class="p-8">
+                        <h3 class="font-display text-3xl text-gray-800 mb-2">WARRIOR</h3>
+                        <p class="text-gray-500 mb-6">8 classes per month</p>
+                        <div class="flex items-baseline mb-8">
+                            <span class="text-5xl font-bold text-exotic-pink">$149</span>
+                            <span class="text-gray-500 ml-2">/month</span>
+                        </div>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center text-gray-600">
+                                <i class="fas fa-check text-exotic-pink mr-3"></i>
+                                8 classes monthly
+                            </li>
+                            <li class="flex items-center text-gray-600">
+                                <i class="fas fa-check text-exotic-pink mr-3"></i>
+                                2 guest passes
+                            </li>
+                            <li class="flex items-center text-gray-600">
+                                <i class="fas fa-check text-exotic-pink mr-3"></i>
+                                Nutrition guide
+                            </li>
+                            <li class="flex items-center text-gray-600">
+                                <i class="fas fa-check text-exotic-pink mr-3"></i>
+                                Priority booking
+                            </li>
+                        </ul>
+                        <button onclick="openPaymentModal('monthly')" class="w-full py-4 rounded-full gradient-bg text-white font-bold hover:shadow-lg transition duration-300">
+                            JOIN NOW
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Unlimited -->
+                <div class="bg-white rounded-3xl shadow-xl overflow-hidden transform hover:scale-105 transition duration-300 border-2 border-transparent hover:border-exotic-coral">
+                    <div class="p-8">
+                        <h3 class="font-display text-3xl text-gray-800 mb-2">UNLIMITED</h3>
+                        <p class="text-gray-500 mb-6">Go all in</p>
+                        <div class="flex items-baseline mb-8">
+                            <span class="text-5xl font-bold text-exotic-coral">$199</span>
+                            <span class="text-gray-500 ml-2">/month</span>
+                        </div>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center text-gray-600">
+                                <i class="fas fa-check text-exotic-coral mr-3"></i>
+                                Unlimited classes
+                            </li>
+                            <li class="flex items-center text-gray-600">
+                                <i class="fas fa-check text-exotic-coral mr-3"></i>
+                                5 guest passes
+                            </li>
+                            <li class="flex items-center text-gray-600">
+                                <i class="fas fa-check text-exotic-coral mr-3"></i>
+                                1-on-1 intro session
+                            </li>
+                            <li class="flex items-center text-gray-600">
+                                <i class="fas fa-check text-exotic-coral mr-3"></i>
+                                Exclusive merch
+                            </li>
+                            <li class="flex items-center text-gray-600">
+                                <i class="fas fa-check text-exotic-coral mr-3"></i>
+                                Open gym access
+                            </li>
+                        </ul>
+                        <button onclick="openPaymentModal('unlimited')" class="w-full py-4 rounded-full border-2 border-exotic-coral text-exotic-coral font-bold hover:bg-exotic-coral hover:text-white transition duration-300">
+                            GO UNLIMITED
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="py-20 bg-exotic-dark text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-5xl md:text-6xl mb-4">CLASS PACKAGES</h2>
+                <p class="text-gray-400 text-lg">Commit to your transformation</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Starter Pack -->
+                <div class="glass-card rounded-2xl p-6 hover:bg-white/10 transition duration-300">
+                    <div class="text-exotic-yellow font-display text-4xl mb-2">5 CLASSES</div>
+                    <div class="text-3xl font-bold mb-4">$110</div>
+                    <div class="text-sm text-gray-400 mb-6">$22 per class</div>
+                    <ul class="space-y-2 mb-6 text-sm">
+                        <li><i class="fas fa-check text-exotic-yellow mr-2"></i>Valid for 3 months</li>
+                        <li><i class="fas fa-check text-exotic-yellow mr-2"></i>Shareable</li>
+                    </ul>
+                    <button onclick="openPaymentModal('pack5')" class="w-full py-3 rounded-full bg-exotic-yellow text-exotic-dark font-bold hover:bg-white transition">BUY NOW</button>
+                </div>
+
+                <!-- Power Pack -->
+                <div class="glass-card rounded-2xl p-6 hover:bg-white/10 transition duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-exotic-pink text-xs px-2 py-1">BEST VALUE</div>
+                    <div class="text-exotic-pink font-display text-4xl mb-2">10 CLASSES</div>
+                    <div class="text-3xl font-bold mb-4">$200</div>
+                    <div class="text-sm text-gray-400 mb-6">$20 per class</div>
+                    <ul class="space-y-2 mb-6 text-sm">
+                        <li><i class="fas fa-check text-exotic-pink mr-2"></i>Valid for 6 months</li>
+                        <li><i class="fas fa-check text-exotic-pink mr-2"></i>Shareable</li>
+                        <li><i class="fas fa-check text-exotic-pink mr-2"></i>Free hand wraps</li>
+                    </ul>
+                    <button onclick="openPaymentModal('pack10')" class="w-full py-3 rounded-full bg-exotic-pink text-white font-bold hover:bg-white hover:text-exotic-pink transition">BUY NOW</button>
+                </div>
+
+                <!-- Elite Pack -->
+                <div class="glass-card rounded-2xl p-6 hover:bg-white/10 transition duration-300">
+                    <div class="text-exotic-orange font-display text-4xl mb-2">20 CLASSES</div>
+                    <div class="text-3xl font-bold mb-4">$360</div>
+                    <div class="text-sm text-gray-400 mb-6">$18 per class</div>
+                    <ul class="space-y-2 mb-6 text-sm">
+                        <li><i class="fas fa-check text-exotic-orange mr-2"></i>Valid for 12 months</li>
+                        <li><i class="fas fa-check text-exotic-orange mr-2"></i>Shareable</li>
+                        <li><i class="fas fa-check text-exotic-orange mr-2"></i>Free gloves</li>
+                    </ul>
+                    <button onclick="openPaymentModal('pack20')" class="w-full py-3 rounded-full bg-exotic-orange text-white font-bold hover:bg-white hover:text-exotic-orange transition">BUY NOW</button>
+                </div>
+
+                <!-- Private Training -->
+                <div class="glass-card rounded-2xl p-6 hover:bg-white/10 transition duration-300 border-2 border-exotic-coral">
+                    <div class="text-exotic-coral font-display text-4xl mb-2">PRIVATE</div>
+                    <div class="text-3xl font-bold mb-4">$85</div>
+                    <div class="text-sm text-gray-400 mb-6">Per session</div>
+                    <ul class="space-y-2 mb-6 text-sm">
+                        <li><i class="fas fa-check text-exotic-coral mr-2"></i>1-on-1 instruction</li>
+                        <li><i class="fas fa-check text-exotic-coral mr-2"></i>Customized workout</li>
+                        <li><i class="fas fa-check text-exotic-coral mr-2"></i>Flexible scheduling</li>
+                    </ul>
+                    <button onclick="openPaymentModal('private')" class="w-full py-3 rounded-full border-2 border-exotic-coral text-exotic-coral font-bold hover:bg-exotic-coral hover:text-white transition">BOOK NOW</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true" onclick="closePaymentModal()"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg w-full">
+                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-exotic-pink/10 sm:mx-0 sm:h-10 sm:w-10">
+                            <i class="fas fa-credit-card text-exotic-pink"></i>
+                        </div>
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+                            <h3 class="text-2xl leading-6 font-display text-gray-900" id="modal-title">Complete Your Purchase</h3>
+                            <div class="mt-2">
+                                <p class="text-sm text-gray-500 mb-4" id="modal-description">You're purchasing: <span id="purchaseItem" class="font-bold text-exotic-dark"></span></p>
+                                
+                                <!-- Stripe Payment Form -->
+                                <form id="paymentForm" class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700">Email</label>
+                                        <input type="email" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-exotic-pink focus:ring focus:ring-exotic-pink focus:ring-opacity-50 p-2 border" placeholder="you@example.com">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700">Card Information</label>
+                                        <div class="mt-1 p-3 border rounded-md bg-gray-50">
+                                            <div class="flex items-center space-x-2 text-gray-400">
+                                                <i class="fas fa-credit-card"></i>
+                                                <span class="text-sm">Card number placeholder - Integrate Stripe.js here</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700">Expiry</label>
+                                            <input type="text" placeholder="MM/YY" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-exotic-pink focus:ring focus:ring-exotic-pink focus:ring-opacity-50 p-2 border">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700">CVC</label>
+                                            <input type="text" placeholder="123" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-exotic-pink focus:ring focus:ring-exotic-pink focus:ring-opacity-50 p-2 border">
+                                        </div>
+                                    </div>
+                                    <div class="bg-gray-50 p-4 rounded-lg mt-4">
+                                        <div class="flex justify-between items-center">
+                                            <span class="font-bold text-gray-700">Total:</span>
+                                            <span id="totalAmount" class="font-display text-2xl text-exotic-pink"></span>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                    <button type="button" onclick="processPayment()" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-exotic-pink text-base font-medium text-white hover:bg-exotic-coral focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-exotic-pink sm:ml-3 sm:w-auto sm:text-sm stripe-button">
+                        Pay Now
+                    </button>
+                    <button type="button" onclick="closePaymentModal()" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-exotic-pink sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-exotic-dark text-white py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <span class="font-display text-2xl tracking-wider text-exotic-pink">EXOTIC<span class="text-exotic-orange">KICKBOXING</span></span>
+                <p class="mt-4 text-gray-400 text-sm">Empowering warriors through high-energy aerobics and kickboxing since 2024.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 text-exotic-yellow">CLASSES</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="#" class="hover:text-white transition">Beginner Basics</a></li>
+                    <li><a href="#" class="hover:text-white transition">Cardio Blast</a></li>
+                    <li><a href="#" class="hover:text-white transition">Power Hour</a></li>
+                    <li><a href="#" class="hover:text-white transition">Private Training</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 text-exotic-yellow">CONTACT</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><i class="fas fa-map-marker-alt mr-2"></i>123 Fitness Ave, Downtown</li>
+                    <li><i class="fas fa-phone mr-2"></i>(555) 123-4567</li>
+                    <li><i class="fas fa-envelope mr-2\"></i>fight@exotickickboxing.com</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 text-exotic-yellow">FOLLOW US</h4>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-exotic-pink transition">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-exotic-pink transition">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-exotic-pink transition">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 mt-8 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+            &copy; 2024 Exotic Kickboxing. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Pricing data
+        const pricingData = {
+            'trial': { name: 'FREE Trial Class', price: '$0' },
+            'dropin': { name: 'Drop-In Class', price: '$25.00' },
+            'monthly': { name: 'Warrior Membership (Monthly)', price: '$149.00' },
+            'unlimited': { name: 'Unlimited Membership (Monthly)', price: '$199.00' },
+            'pack5': { name: '5-Class Package', price: '$110.00' },
+            'pack10': { name: '10-Class Package', price: '$200.00' },
+            'pack20': { name: '20-Class Package', price: '$360.00' },
+            'private': { name: 'Private Training Session', price: '$85.00' }
+        };
+
+        // Modal functions
+        function openPaymentModal(type) {
+            const modal = document.getElementById('paymentModal');
+            const itemName = document.getElementById('purchaseItem');
+            const totalAmount = document.getElementById('totalAmount');
+            
+            if (pricingData[type]) {
+                itemName.textContent = pricingData[type].name;
+                totalAmount.textContent = pricingData[type].price;
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closePaymentModal() {
+            const modal = document.getElementById('paymentModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function processPayment() {
+            // Simulate payment processing
+            const btn = document.querySelector('.stripe-button');
+            const originalText = btn.textContent;
+            btn.textContent = 'Processing...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                alert('Payment processed successfully! Welcome to Exotic Kickboxing!');
+                closePaymentModal();
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }, 2000);
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-slide-up');
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.move-card, .glass-card').forEach((el) => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
